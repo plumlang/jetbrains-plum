@@ -1,0 +1,24 @@
+{
+  "name": "plum",
+  "displayName": "Plumlang",
+  "description": "Plumlang grammar and language configuration, from plumlang/branding (vscode/).",
+  "version": "1.0.0",
+  "license": "MIT",
+  "contributes": {
+    "languages": [
+      {
+        "id": "plum",
+        "aliases": ["Plumlang", "plum"],
+        "extensions": [".plum"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "plum",
+        "scopeName": "source.plum",
+        "path": "./syntaxes/plum.tmLanguage.json"
+      }
+    ]
+  }
+}

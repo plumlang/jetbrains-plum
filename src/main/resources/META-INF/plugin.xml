@@ -1,0 +1,56 @@
+<idea-plugin url="https://github.com/plumlang/jetbrains-plum">
+    <id>com.elixpo.plumlang</id>
+    <name>Plumlang</name>
+    <vendor url="https://plum.elixpo.com" email="hello@elixpo.com">Elixpo</vendor>
+
+    <description><![CDATA[
+<p>Plumlang language support: highlighting for <code>.plum</code> files and
+the <code>plum lsp</code> language server.</p>
+
+<p><a href="https://plum.elixpo.com">Plumlang</a> is a statically typed
+programming language. This plugin gives <code>.plum</code> files:</p>
+<ul>
+  <li>syntax highlighting, comment toggling (<code>#</code> and
+      <code>#[ ... ]#</code>) and bracket matching, from the Plumlang
+      TextMate grammar;</li>
+  <li>through the language server, <code>plum lsp</code>: errors as you
+      type, quick documentation, go to declaration, find usages, rename,
+      code completion, reformatting with <code>plum fmt</code>, and
+      semantic highlighting.</li>
+</ul>
+
+<p>The language server runs through
+<a href="https://plugins.jetbrains.com/plugin/23257-lsp4ij">LSP4IJ</a>,
+which is installed with this plugin, so it works in every IntelliJ-based
+IDE. It needs the <code>plum</code> binary: install it from
+<a href="https://plum.elixpo.com">plum.elixpo.com</a>. The plugin looks for
+it in <code>$PLUM_PATH</code>, on the <code>PATH</code>, and where the
+installer puts it.</p>
+]]></description>
+
+    <change-notes><![CDATA[
+<p>1.0.0: first release. Highlighting from the TextMate grammar, and
+<code>plum lsp</code> through LSP4IJ.</p>
+]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.plugins.textmate</depends>
+    <depends>com.redhat.devtools.lsp4ij</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <textmate.bundleProvider implementation="com.elixpo.plumlang.PlumBundleProvider"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="com.redhat.devtools.lsp4ij">
+        <server id="plum"
+                name="Plumlang"
+                factoryClass="com.elixpo.plumlang.PlumLanguageServerFactory">
+            <description><![CDATA[
+The Plumlang language server, <code>plum lsp</code>, from
+<a href="https://github.com/plumlang/plumlang">plumlang/plumlang</a>.
+]]></description>
+        </server>
+        <!-- A file name mapping keeps the TextMate highlighting. -->
+        <fileNamePatternMapping patterns="*.plum" serverId="plum" languageId="plum"/>
+    </extensions>
+</idea-plugin>
