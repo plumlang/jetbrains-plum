@@ -29,6 +29,9 @@ installer puts it.</p>
 ]]></description>
 
     <change-notes><![CDATA[
+<p>1.0.1: the TextMate grammar is synced with the VS Code extension: raw strings,
+nested format widths such as <code>"{x:&lt;{w}}"</code>, and parenthesised expressions
+inside interpolations are highlighted correctly.</p>
 <p>1.0.0: first release. Highlighting from the TextMate grammar, and
 <code>plum lsp</code> through LSP4IJ.</p>
 ]]></change-notes>
